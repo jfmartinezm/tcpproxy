@@ -35,11 +35,16 @@ public class Relay extends Thread {
     byte buf[] = new byte[BUFSIZ];
     OutputStream os;
     String enc = "8859_1";
-    Relay(InputStream in, OutputStream out, OutputStream os, String enc) {
+    byte prefix[] = new byte[BUFSIZ];
+    int prefixLength = 0;
+    char prefixSeparator = ':';
+    Relay(InputStream in, OutputStream out, OutputStream os, String enc, String prefix) {
         this.in = in;
         this.out = out;
         this.os = os;
         this.enc = enc;
+        this.prefix = prefix.getBytes();
+        this.prefixLength = prefix.length();
     }
     public String getEncoding() {
         return enc;
@@ -51,6 +56,8 @@ public class Relay extends Thread {
                 out.write(buf, 0, n);
                 out.flush();
                 if (os != null) {
+                    os.write(prefix, 0, prefixLength);
+                    os.write(prefixSeparator);
                     os.write(buf, 0, n);
                     os.flush();
                 }

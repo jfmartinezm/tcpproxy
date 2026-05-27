@@ -37,8 +37,8 @@ public class TcpproxyApplication {
             System.out.println("Tunnelling port " + listenport + " to port " + tunnelport + " on host " + tunnelhost);
 
             // relay the stuff thru
-            new Relay(sc.getInputStream(), st.getOutputStream(), System.out, enc).start();
-            new Relay(st.getInputStream(), sc.getOutputStream(), System.out, enc).start();
+            new Relay(sc.getInputStream(), st.getOutputStream(), System.out, enc, Integer.toString(listenport)).start();
+            new Relay(st.getInputStream(), sc.getOutputStream(), System.out, enc, Integer.toString(listenport)).start();
             // that's it .. they're off; now I go back to my stuff.
         }
   
